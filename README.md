@@ -2,7 +2,7 @@
 
 Reproducible scientific notebooks for the Gravitational Waves ecosystem: LISA, Einstein Telescope, detector-independent physics, EMRIs, DWDs and machine learning.
 
-**Status:** the pinned environment and the first notebook, [environment qualification](notebooks/core/environment_qualification.ipynb), run in CI as a numerical fixture. The other notebooks are planned. Nothing is physically qualified yet.
+**Status:** the pinned environment is available. The notebooks listed as *numerical fixture* in the [catalogue](TODO.md) run in CI; the others are planned. Nothing is physically qualified yet.
 
 ## Purpose
 

@@ -1,5 +1,28 @@
 # Scientific notebook standard
 
+## Automatic checks
+
+```bash
+python -m gw_notebooks.standard --runs DIRECTORY
+```
+
+CI runs this command and refuses a notebook that breaks one of these rules:
+
+| Rule | Checked content |
+| --- | --- |
+| Declaration | The notebook metadata contains `"gw_notebooks": {"evidence_level": ..., "issue": ...}`. The first cell has the title and the same level, as `**Evidence level: numerical fixture.**` |
+| Sections, in this order | Objective and scope; Theory and conventions; Environment; Input data; Acceptance; Interpretation and limitations; Reproduction. Other sections can be added between them |
+| Theory | At least one displayed equation and one linked source, before the first code cell |
+| Code | Verifies the pinned environment, writes `metrics.json` and exports a figure |
+| Source file | Contains no stored output |
+| Run | Valid manifest, same notebook version and cells, every cell executed once and in order, same evidence level |
+| Catalogue | The status in [TODO.md](../TODO.md) equals the level of the notebook. An issue without a notebook is *Planned* |
+| Level above numerical fixture | A review record exists for exactly this version of the notebook |
+
+The review record is `reviews/<notebook name>.json` with `evidence_level`, `reviewer`, `date`, `sources`, `justification` and `notebook_sha256`. Any change to the notebook makes it invalid. The program checks that the record exists and matches; it cannot judge the science.
+
+These rules do not show that an equation is correct, that a source supports a statement, that a tolerance is justified or that a figure is readable. The reviewer must check these points. [check_sensitivity.ipynb](../notebooks/core/check_sensitivity.ipynb) is the worked example to copy from.
+
 ## A notebook is a scientific demonstration
 
 Each notebook is an English, executable, self-contained computational narrative. It is not a minimal API example. Prefer enough cells and figures to answer the scientific question, without arbitrary cell or figure counts.
