@@ -37,6 +37,8 @@ jobs:
           find notebooks -name '*.ipynb' | sort | while read -r notebook; do
             .venv/bin/python -m gw_notebooks.run "$notebook" "artifacts/$(basename "$notebook" .ipynb)"
           done
+      - name: Check the notebooks and their runs against the standard
+        run: .venv/bin/python -m gw_notebooks.standard --runs artifacts
       - name: Keep the executed notebooks, figures and manifests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

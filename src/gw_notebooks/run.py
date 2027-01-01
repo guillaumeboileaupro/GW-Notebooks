@@ -92,7 +92,7 @@ def execute(notebook, directory, profile_name, seed):
     os.environ.update({name: threads for name in (
         "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "RAYON_NUM_THREADS")})
     os.environ.update(GW_RUN_DIRECTORY=str(directory), GW_PROFILE=profile_name, GW_SEED=str(seed),
-                      GW_UPSTREAM=str(environment.checkout_directory()), MPLBACKEND="agg",
+                      GW_UPSTREAM=str(environment.checkout_directory()),
                       PYTHONHASHSEED="0", PYTHONNOUSERSITE="1")
     limit = profile["address_space_bytes"]
     resource.setrlimit(resource.RLIMIT_AS, (limit, limit))  # Inherited by the kernel.

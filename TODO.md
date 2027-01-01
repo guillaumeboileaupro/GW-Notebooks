@@ -9,7 +9,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
 | P0 | Reproducible notebook environment and CI | [#3](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/3) | Numerical fixture: [notebook](notebooks/core/environment_qualification.ipynb) |
-| P0 | Scientific notebook authoring and evidence standard | [#4](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/4) | Planned |
+| P0 | Scientific notebook authoring and evidence standard | [#4](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/4) | Numerical fixture: [notebook](notebooks/core/check_sensitivity.ipynb) |
 
 ## Core
 
