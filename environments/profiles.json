@@ -1,0 +1,28 @@
+{
+  "schema": "gw-notebooks/profiles/1",
+  "profiles": {
+    "cpu-smoke": {
+      "available": true,
+      "backend": "cpu",
+      "wall_time_seconds": 300,
+      "address_space_bytes": 8589934592,
+      "threads": 1,
+      "network": false
+    },
+    "cuda": {
+      "available": false,
+      "backend": "cuda",
+      "reason": "GW-CPP and GW-Rust provide no CUDA kernel at the pinned commits"
+    },
+    "rocm": {
+      "available": false,
+      "backend": "rocm",
+      "reason": "GW-CPP and GW-Rust provide no ROCm kernel at the pinned commits"
+    },
+    "hpc": {
+      "available": false,
+      "backend": "slurm or htcondor",
+      "reason": "GW-Compute provides only the local adapter at the pinned commit"
+    }
+  }
+}

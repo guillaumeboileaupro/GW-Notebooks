@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gw-notebooks"
+version = "0.1.0.dev0"
+description = "Reproducible execution and evidence checks for gravitational-wave notebooks."
+requires-python = ">=3.12,<3.13"
+license = {text = "GPL-3.0-only"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E501", "B905"]
