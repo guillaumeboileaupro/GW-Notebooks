@@ -1,0 +1,40 @@
+# Scientific notebook standard
+
+## A notebook is a scientific demonstration
+
+Each notebook is an English, executable, self-contained computational narrative. It is not a minimal API example. Prefer enough cells and figures to answer the scientific question, without arbitrary cell or figure counts.
+
+### Required narrative and computations
+
+1. **Scientific objective and scope:** explain the question and relevant model, what will and will not be demonstrated, current qualification status and expected physical checks. Include verified source references; distinguish original analysis from reproduction.
+2. **Theory:** write the relevant equations, symbols and assumptions; state units, frame, time scale, channel order, Fourier sign, spectral normalization and calibration. Explain valid parameter domains and approximations.
+3. **Executable environment:** display package and native build versions, Git revisions, constants catalogue digest, exact parameters, random seeds, runtime/backend and data hashes. Fail on missing declared dependency rather than silently fall back.
+4. **Inputs:** document source/license, provenance, independent random streams, data schema, dimensions, sampling and support. Validate finite values, physical parameter bounds and selection rules.
+5. **Methods:** use public library APIs. Separate model predictions from observed estimates and include analytic limits or independent oracle where applicable. Explain each important computational step before it runs.
+6. **Results:** use physically useful plots, parameter sweeps, time-domain observations and frequency-domain estimates, complex cross-channel structure, and figures with labelled axes, units, legends, meaningful scales and uncertainty. Provide numerical tables and residuals.
+7. **Qualification:** check invariants and applicable convergence, sensitivity to model mismatch, repeated independently seeded simulations, native/reference differences and resource bounds. State tolerances before checking, justify them physically or numerically.
+8. **Interpretation:** explain measured differences, uncertainty, numerical versus physical limitations and unqualified assumptions. Do not make claims unsupported by observed output.
+9. **Reproduction and export:** produce machine-readable metrics and artifact manifest; export figures in vector or suitable raster format. Give exact execution command and resource profile.
+
+### Spectral data
+
+Theoretical PSD, periodogram, averaged periodogram/Welch CSD and detector response have different meanings. Generate or load actual time series and show the estimator when discussing realizations. Match sampling/frequency grids, window and one-sided weights; show statistical variability and reference comparisons where appropriate. For multichannel data retain complex cross spectra, label S_ij = E[X_i X_j*], plot phase/coherence where informative, and check Hermiticity and positive semidefiniteness under numerical tolerances. State amplitude vs power spectral units and avoid treating idealized nulls as exact across unqualified regimes.
+
+### ML/DL
+
+Require qualified independent data groups for scientific training, split by physical realization/population and nuisance scenario, not arbitrary bins of one realization. Include simple and physics-informed baselines where available, quantitative errors, uncertainty calibration, held-out shifts, leakage checks and cost. Distinguish estimation of a latent spectrum from reconstruction of a random unobserved signal. Numerical fixture training is explicitly labelled.
+
+### Evidence levels
+
+| Level | Meaning |
+| --- | --- |
+| Planned | Notebook not yet executed/validated; no result claim |
+| Numerical fixture | Executed deterministic or synthetic regression; verifies software/numerics only |
+| Physically qualified | Executed on a physically justified model/data with explicit qualification and uncertainties |
+| Publication reproduction | Verified published reference, exact applicable assumptions and reproducibility evidence |
+
+Promotions require actually reviewed outputs and provenance. Do not fabricate results, invent references, copy private implementation or expose unpublished material.
+
+### Definition of done
+
+Clean kernel execution from a pinned environment; clear narrative and equations; informative figures and metrics; assertions with justified tolerances; data and code provenance; resource information; explicit limitations; successful smoke CI and documented full-run instructions if expensive. If the underlying library is not ready, create/cross-link an upstream issue and wait instead of inventing a scientific result.
