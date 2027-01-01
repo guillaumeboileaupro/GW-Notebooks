@@ -1,0 +1,14 @@
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+target/
+artifacts/
+local-data/
+local-results/
+.env
+.env.*
+*.pem
+*.key
