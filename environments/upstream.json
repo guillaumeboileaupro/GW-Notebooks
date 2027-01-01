@@ -2,6 +2,11 @@
   "schema": "gw-notebooks/upstream/1",
   "owner": "https://github.com/guillaumeboileaupro",
   "repositories": {
+    "GW-Constants": {
+      "commit": "dd3e8a97ae2609990c1f281d6cb67e45bb87c9b1",
+      "build": [["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]],
+      "products": []
+    },
     "GW-Core": {
       "commit": "23d75bf4610b3b03e1efb9ef8244440a0cdfe47b",
       "build": [["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]],

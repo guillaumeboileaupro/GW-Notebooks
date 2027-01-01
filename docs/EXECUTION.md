@@ -14,7 +14,7 @@ python -m pip install --no-deps --no-build-isolation -e .
 python -m gw_notebooks.environment build
 ```
 
-The last command fetches GW-Core, GW-Rust, GW-CPP and GW-Compute at the commits in [upstream.json](../environments/upstream.json), builds them in `.upstream/` and writes `.upstream/build.json` with the tool versions and the digests of the compiled programs. Set `GW_UPSTREAM` to use another directory.
+The last command fetches GW-Constants, GW-Core, GW-Rust, GW-CPP and GW-Compute at the commits in [upstream.json](../environments/upstream.json), builds them in `.upstream/` and writes `.upstream/build.json` with the tool versions and the digests of the compiled programs. Set `GW_UPSTREAM` to use another directory.
 
 | File | Content |
 | --- | --- |
