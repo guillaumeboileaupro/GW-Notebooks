@@ -77,7 +77,7 @@ def build(directory=None):
         record["repositories"][name] = {
             "commit": item["commit"],
             "products_sha256": {p: sha256(target/p) for p in item["products"]}}
-    record["packages"] = {name: version(name) for name in ("gw-core", "gw-rust-native")}
+    record["packages"] = {name: version(name) for name in ("gw-constants", "gw-core", "gw-rust-native")}
     (directory/"build.json").write_text(json.dumps(record, indent=2, sort_keys=True)+"\n")
     return record
 
