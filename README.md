@@ -2,12 +2,13 @@
 
 Reproducible scientific notebooks for the Gravitational Waves ecosystem: LISA, Einstein Telescope, detector-independent physics, EMRIs, DWDs and machine learning.
 
-**Status:** programme initiated; notebooks and scientific outputs are planned, not yet executed or qualified.
+**Status:** the pinned environment and the first notebook, [environment qualification](notebooks/core/environment_qualification.ipynb), run in CI as a numerical fixture. The other notebooks are planned. Nothing is physically qualified yet.
 
 ## Purpose
 
 This is the public scientific demonstration and reproducibility layer, not a new physics library or a replacement for the independent Rust, C++ and Python interfaces. Each notebook should explain a scientific question in depth and run the actual packages at pinned versions, from inputs to interpretable, quantitatively verified results.
 
+- [Installation and execution](docs/EXECUTION.md)
 - [Notebook catalogue and open work](TODO.md)
 - [Architecture and data boundaries](ARCHITECTURE.md)
 - [Development plan](DEV_PLAN.md)

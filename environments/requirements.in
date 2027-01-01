@@ -1,0 +1,11 @@
+# Direct dependencies of the CPU smoke environment. Regenerate the lock with:
+#   uv pip compile --python-version 3.12 --generate-hashes environments/requirements.in -o environments/requirements.lock
+ipykernel
+maturin==1.8.7
+matplotlib
+nbclient
+nbformat
+numpy>=1.26,<3
+pip
+ruff
+setuptools>=68

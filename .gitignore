@@ -12,3 +12,5 @@ local-results/
 .env.*
 *.pem
 *.key
+.upstream/
+*.egg-info/

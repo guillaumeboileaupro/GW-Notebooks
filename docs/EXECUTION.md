@@ -1,0 +1,69 @@
+# Installation and execution
+
+Linux, CPython 3.12, Git, a Rust toolchain, CMake 3.20 and a C++20 compiler are required.
+
+## Install
+
+These are the only steps that use the network:
+
+```bash
+git clone https://github.com/guillaumeboileaupro/GW-Notebooks.git && cd GW-Notebooks
+python3.12 -m venv .venv && . .venv/bin/activate
+python -m pip install --require-hashes -r environments/requirements.lock
+python -m pip install --no-deps --no-build-isolation -e .
+python -m gw_notebooks.environment build
+```
+
+The last command fetches GW-Core, GW-Rust, GW-CPP and GW-Compute at the commits in [upstream.json](../environments/upstream.json), builds them in `.upstream/` and writes `.upstream/build.json` with the tool versions and the digests of the compiled programs. Set `GW_UPSTREAM` to use another directory.
+
+| File | Content |
+| --- | --- |
+| `environments/requirements.in` | Direct Python dependencies |
+| `environments/requirements.lock` | Exact Python versions with hashes |
+| `environments/upstream.json` | Full commit SHA and build commands of each package |
+| `environments/profiles.json` | Execution profiles and their limits |
+
+The Rust and C++ compilers come from the system. Their versions are recorded, not pinned, so compiled programs can differ between machines.
+
+## Run a notebook
+
+```bash
+python -m gw_notebooks.run notebooks/core/environment_qualification.ipynb NEW_DIRECTORY --seed 20270101
+```
+
+The runner compares the environment with the pins, starts a new kernel and runs every cell in order. The exit status is 0 for a valid run, 1 if a cell or a check fails, and 2 if the run cannot start. An existing directory is never modified.
+
+| Output | Content |
+| --- | --- |
+| `executed.ipynb` | Notebook with its outputs |
+| `metrics.json` | Evidence level, parameters, and each check with value, limit and outcome |
+| `figures/` | Exported figures |
+| `manifest.json` | Commit, seed, profile, environment, time, memory and SHA-256 of every file |
+
+Validate a run that you received or stored:
+
+```bash
+python -m gw_notebooks.evidence DIRECTORY
+```
+
+This recomputes the digests and the outcome of each check from its value and limit. It detects damaged or incomplete runs. It does not authenticate the author, because anyone who changes a file can also rewrite the manifest.
+
+## Profiles
+
+| Profile | State | Limits |
+| --- | --- | --- |
+| `cpu-smoke` (default) | Available | 300 s, 8 GiB address space for each process, 1 numerical thread, no network |
+| `cuda`, `rocm` | Not available | The pinned packages have no accelerator kernel |
+| `hpc` | Not available | GW-Compute has only its local adapter |
+
+A profile must be named to be used. An unavailable profile gives an error and never falls back to the CPU.
+
+**Time.** The limit covers the sum of all cells. The kernel is stopped when it is exceeded.
+
+**Memory.** The limit applies to the address space of each process, not to the total of all processes. `largest_process_peak_bytes` in the manifest is the resident peak of the largest process.
+
+**Network.** The run takes place in a Linux network namespace without interfaces, which also applies to the programs started by a notebook. If the system forbids such namespaces, the run stops with an error. On Ubuntu 24.04 an administrator can allow them with `sysctl kernel.apparmor_restrict_unprivileged_userns=0`, or start the command in an isolated container.
+
+## Adding a dependency
+
+Pin Python packages in `requirements.in` and regenerate the lock with the command given in that file. Pin a gravitational-wave package by its full commit in `upstream.json`. Then run `environment build` again; the runner refuses a build made with other pins.

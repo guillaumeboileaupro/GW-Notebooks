@@ -1,0 +1,33 @@
+{
+  "schema": "gw-notebooks/upstream/1",
+  "owner": "https://github.com/guillaumeboileaupro",
+  "repositories": {
+    "GW-Core": {
+      "commit": "23d75bf4610b3b03e1efb9ef8244440a0cdfe47b",
+      "build": [["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]],
+      "products": []
+    },
+    "GW-Rust": {
+      "commit": "bb0969595d2464c3b727f101cb7cd476ae6f1cb4",
+      "build": [
+        ["cargo", "build", "--locked", "--release", "--example", "csd_evidence"],
+        ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "bindings/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "gw-rust-native"]
+      ],
+      "products": ["target/release/examples/csd_evidence"]
+    },
+    "GW-CPP": {
+      "commit": "46158694f88f8bce1a23c78448a7dc6384afe78b",
+      "build": [
+        ["cmake", "-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Release"],
+        ["cmake", "--build", "build"]
+      ],
+      "products": ["build/gw_cpp_benchmark"]
+    },
+    "GW-Compute": {
+      "commit": "929d43fe789ba7603c3de5224c1e711cc9f92c0e",
+      "build": [["cargo", "build", "--locked", "--release", "--example", "local_workload"]],
+      "products": ["target/release/examples/local_workload"]
+    }
+  }
+}

@@ -32,7 +32,8 @@ notebooks/
 configs/                 # Small versioned experiment configurations
 environments/            # Exact locks, native build profiles and package revisions
 fixtures/                # Tiny authorized or generated synthetic fixtures
-scripts/                 # Execution, validation and figure export
+tests/                   # Tests of the runner and of run validation
+src/gw_notebooks/        # Environment build, execution and run validation
 docs/                    # Scientific standard and result index
 artifacts/               # Ignored local generated output; CI/release outputs, not large Git blobs
 ```
