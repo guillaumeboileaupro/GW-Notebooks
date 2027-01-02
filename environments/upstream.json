@@ -159,6 +159,14 @@
         "trajectory_out_mida-20deg_cw_sg-2nmss_may_launch_lisa2.oem": "3e3ddabe5b27e233095136846bd50ea9fcd5939855dc52ad6464654fa5bb21f0",
         "trajectory_out_mida-20deg_cw_sg-2nmss_may_launch_lisa3.oem": "4be88fdd1ae5c00b22d1955a03a8b126ccb94979884a0c2bd09f72c00dbb4633"
       }
+    },
+    "ET-D-curve": {
+      "source": "https://raw.githubusercontent.com/CosmoStatGW/gwfast/4afaf738d7748f192a00fbf74023034e3fff7a07/psds/",
+      "licence": "GPL-3.0",
+      "attribution": "ET-D design sensitivity, ET-0000A-18, as distributed with gwfast",
+      "sha256": {
+        "ET-0000A-18.txt": "6060d0c500108841f25bc4d16feb47eaca791597e1d0dfb7752531dbe5f74736"
+      }
     }
   }
 }
