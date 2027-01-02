@@ -14,13 +14,13 @@ python -m pip install --no-deps --no-build-isolation -e .
 python -m gw_notebooks.environment build
 ```
 
-The last command fetches every gravitational-wave package at the commits in [upstream.json](../environments/upstream.json), builds them in `.upstream/` and writes `.upstream/build.json` with the tool versions and the digests of the compiled programs. Set `GW_UPSTREAM` to use another directory.
+The last command fetches every gravitational-wave package at the commits in [upstream.json](../environments/upstream.json), builds them in `.upstream/`, downloads the small data files listed there and writes `.upstream/build.json` with the tool versions and the digests of the compiled programs. Set `GW_UPSTREAM` to use another directory.
 
 | File | Content |
 | --- | --- |
 | `environments/requirements.in` | Direct Python dependencies |
 | `environments/requirements.lock` | Exact Python versions with hashes |
-| `environments/upstream.json` | Full commit SHA and build commands of each package |
+| `environments/upstream.json` | Full commit SHA and build commands of each package; source, licence, attribution and SHA-256 of each data file |
 | `environments/locks/` | Cargo lock files for native packages that do not publish one |
 | `environments/profiles.json` | Execution profiles and their limits |
 
