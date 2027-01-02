@@ -4,13 +4,19 @@
   "repositories": {
     "GW-Constants": {
       "commit": "dd3e8a97ae2609990c1f281d6cb67e45bb87c9b1",
-      "build": [["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]],
-      "products": []
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["gw-constants"]
     },
     "GW-Core": {
       "commit": "23d75bf4610b3b03e1efb9ef8244440a0cdfe47b",
-      "build": [["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]],
-      "products": []
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["gw-core"]
     },
     "GW-Rust": {
       "commit": "bb0969595d2464c3b727f101cb7cd476ae6f1cb4",
@@ -19,7 +25,8 @@
         ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "bindings/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
         ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "gw-rust-native"]
       ],
-      "products": ["target/release/examples/csd_evidence"]
+      "products": ["target/release/examples/csd_evidence"],
+      "distributions": ["gw-rust-native"]
     },
     "GW-CPP": {
       "commit": "46158694f88f8bce1a23c78448a7dc6384afe78b",
@@ -27,12 +34,51 @@
         ["cmake", "-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Release"],
         ["cmake", "--build", "build"]
       ],
-      "products": ["build/gw_cpp_benchmark"]
+      "products": ["build/gw_cpp_benchmark"],
+      "distributions": []
     },
     "GW-Compute": {
       "commit": "929d43fe789ba7603c3de5224c1e711cc9f92c0e",
-      "build": [["cargo", "build", "--locked", "--release", "--example", "local_workload"]],
-      "products": ["target/release/examples/local_workload"]
+      "build": [
+        ["cargo", "build", "--locked", "--release", "--example", "local_workload"]
+      ],
+      "products": ["target/release/examples/local_workload"],
+      "distributions": []
+    },
+    "GW-Sources": {
+      "commit": "216d82fec0255213fc9312583e66af2b45f1f986",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["gw-sources"]
+    },
+    "GW-Cosmology": {
+      "commit": "c5167b3f1f72d06ccf35707fb412e29362b162f7",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."],
+        ["cp", "{root}/environments/locks/GW-Cosmology.lock", "native/python/Cargo.lock"],
+        ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "native/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "gw-cosmology-native"]
+      ],
+      "products": [],
+      "distributions": ["gw-cosmology", "gw-cosmology-native"]
+    },
+    "DWDs": {
+      "commit": "e3ac329d7f26f71620b6debb0f42ba92cbb4b3a6",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["dwds"]
+    },
+    "EMRIs": {
+      "commit": "df7727d0ed5ab0579ac035e9feecfb3e67a74380",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["emris"]
     }
   }
 }
