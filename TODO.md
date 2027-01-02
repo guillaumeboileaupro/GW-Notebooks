@@ -20,7 +20,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 | P1 | Rust and C++ kernel accuracy and performance | [#2](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/2) | Numerical fixture: [notebook](notebooks/core/native_kernels.ipynb) |
 | P1 | Distributed reproducibility and artifact portability | [#9](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/9) | Planned |
 | P1 | Detector-independent astrophysical waveform and population models | [#11](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/11) | Planned |
-| P1 | Cosmological stochastic backgrounds and phase transitions | [#7](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/7) | Planned |
+| P1 | Cosmological stochastic backgrounds and phase transitions | [#7](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/7) | Numerical fixture: [notebook](notebooks/core/phase_transition_spectrum.ipynb) |
 
 ## EMRI
 
