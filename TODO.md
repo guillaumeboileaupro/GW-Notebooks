@@ -35,7 +35,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
 | P1 | Galactic and extragalactic DWD population diagnostics | [#16](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/16) | Numerical fixture: [notebook](notebooks/dwd/population_diagnostics.ipynb) |
-| P1 | DWD foreground and orbital modulation | [#12](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/12) | Planned |
+| P1 | DWD foreground and orbital modulation | [#12](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/12) | Numerical fixture: [notebook](notebooks/dwd/foreground_modulation.ipynb) |
 
 ## LISA
 
