@@ -49,6 +49,24 @@ python -m gw_notebooks.evidence DIRECTORY
 
 This recomputes the digests and the outcome of each check from its value and limit. It detects damaged or incomplete runs. It does not authenticate the author, because anyone who changes a file can also rewrite the manifest.
 
+## Collect the results
+
+```bash
+python -m gw_notebooks.results RUNS NEW_DIRECTORY
+```
+
+`RUNS` holds one run directory for each notebook name. The command validates every run against the present notebooks, then writes one directory. If any run is refused, nothing is written.
+
+| Output | Content |
+| --- | --- |
+| `README.md` | Table of the notebooks with evidence level, checks, figures, commit and seed |
+| `index.json` | The same facts for programs, with package commits and the SHA-256 of every file |
+| `checks.csv` | Value and limit of every check |
+| `runs/` | Executed notebooks, figures, metrics and manifests |
+| `SHA256SUMS` | For `sha256sum --check`, without this program |
+
+The command refuses personal directories, e-mail addresses, access tokens, files above 10 MiB and runs above 50 MiB. It searches for known patterns only, so review the content before you publish it.
+
 ## Profiles
 
 | Profile | State | Limits |
