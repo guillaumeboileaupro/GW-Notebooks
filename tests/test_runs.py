@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Tests of the runner. They need the built environment (docs/EXECUTION.md)."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -147,6 +148,20 @@ class EnvironmentTest(TemporaryDirectory):
         path.write_text('{"repositories": {"GW-Core": {"commit": "main"}}}')
         with self.assertRaises(ValueError):
             environment.load_upstream(path)
+
+    def test_data_with_another_digest_are_refused(self):
+        content = b"orbit"
+        item = {"source": self.root.as_uri()+"/",
+                "sha256": {"a.oem": hashlib.sha256(content).hexdigest()}}
+        (self.root/"a.oem").write_bytes(content)
+        environment.fetch_data("set", item, self.root)
+        target = self.root/"data/set/a.oem"
+        self.assertEqual(target.read_bytes(), content)
+        target.unlink()
+        (self.root/"a.oem").write_bytes(b"another orbit")
+        with self.assertRaisesRegex(RuntimeError, "pinned digest"):
+            environment.fetch_data("set", item, self.root)
+        self.assertFalse(target.exists())
 
     def test_changes_after_the_build_are_found(self):
         directory = self.root/"upstream"

@@ -79,6 +79,56 @@
       ],
       "products": [],
       "distributions": ["emris"]
+    },
+    "LISA-Noise": {
+      "commit": "d73ec7fc4cdcd49e070b668ebd39d440eecd2d65",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."],
+        ["cp", "{root}/environments/locks/LISA-Noise.lock", "native/python/Cargo.lock"],
+        ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "native/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "lisa-noise-native"]
+      ],
+      "products": [],
+      "distributions": ["lisa-noise", "lisa-noise-native"]
+    },
+    "LISA-TDI": {
+      "commit": "4d6095b97b39cac126b0127478b3e2dd314001d8",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."],
+        ["cp", "{root}/environments/locks/LISA-TDI.lock", "native/python/Cargo.lock"],
+        ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "native/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "lisa-tdi-native"]
+      ],
+      "products": [],
+      "distributions": ["lisa-tdi", "lisa-tdi-native"]
+    },
+    "LISA-Source": {
+      "commit": "558be44c3d101fc26f04f1f77b878f80fd73fadc",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["lisa-source"]
+    },
+    "LISA-Cosmology": {
+      "commit": "f4f1bf469023de189ee753b7ab7faef203046dc3",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["lisa-cosmology"]
+    }
+  },
+  "data": {
+    "ESA-LISA-orbits": {
+      "source": "https://raw.githubusercontent.com/esa/lisa-orbit-files/bf87d559f67c5ac65a32418471a9a9d41012a166/crema_2p0/tcb_time_scale/mida-20deg/",
+      "licence": "CC-BY-4.0",
+      "attribution": "European Space Agency, LISA science orbits, CReMA 2.0, MIDA -20 deg",
+      "sha256": {
+        "trajectory_out_mida-20deg_cw_sg-2nmss_may_launch_lisa1.oem": "59a662a2a57fffdac10f339417b3d437d1f1c46a2af7cab75dffd699a28096cb",
+        "trajectory_out_mida-20deg_cw_sg-2nmss_may_launch_lisa2.oem": "3e3ddabe5b27e233095136846bd50ea9fcd5939855dc52ad6464654fa5bb21f0",
+        "trajectory_out_mida-20deg_cw_sg-2nmss_may_launch_lisa3.oem": "4be88fdd1ae5c00b22d1955a03a8b126ccb94979884a0c2bd09f72c00dbb4633"
+      }
     }
   }
 }

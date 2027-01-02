@@ -17,6 +17,7 @@ import platform
 import re
 import subprocess
 import sys
+import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = ROOT/"environments/requirements.lock"
@@ -40,6 +41,9 @@ def load_upstream(path=UPSTREAM):
     for name, item in upstream["repositories"].items():
         if not re.fullmatch("[0-9a-f]{40}", item["commit"]):
             raise ValueError(name+": a full commit SHA is required")
+    for name, item in upstream.get("data", {}).items():
+        if not all(re.fullmatch("[0-9a-f]{64}", digest) for digest in item["sha256"].values()):
+            raise ValueError(name+": a SHA-256 is required for each file")
     return upstream
 
 
@@ -50,6 +54,21 @@ def locked_versions(path=LOCK):
 def _git(directory, *arguments):
     return subprocess.run(["git", "-C", str(directory), *arguments], check=True,
                           stdout=subprocess.PIPE, text=True).stdout.strip()
+
+
+def fetch_data(name, item, directory, limit=16*1024*1024):
+    """Download the files of one data set; a file with another digest is not written."""
+    target = Path(directory)/"data"/name
+    target.mkdir(parents=True, exist_ok=True)
+    for file, digest in item["sha256"].items():
+        if (target/file).is_file() and sha256(target/file) == digest:
+            continue
+        print("+", name+":", file, flush=True)
+        with urllib.request.urlopen(item["source"]+file, timeout=60) as response:
+            content = response.read(limit+1)
+        if hashlib.sha256(content).hexdigest() != digest:
+            raise RuntimeError(f"{name}: {file} differs from its pinned digest")
+        (target/file).write_bytes(content)
 
 
 def build(directory=None):
@@ -78,6 +97,8 @@ def build(directory=None):
         record["repositories"][name] = {
             "commit": item["commit"],
             "products_sha256": {p: sha256(target/p) for p in item["products"]}}
+    for name, item in upstream.get("data", {}).items():
+        fetch_data(name, item, directory)
     record["packages"] = {name: version(name) for item in upstream["repositories"].values()
                           for name in item["distributions"]}
     (directory/"build.json").write_text(json.dumps(record, indent=2, sort_keys=True)+"\n")
@@ -101,7 +122,13 @@ def verify(directory=None):
             found = None
         if found != expected:
             problems.append(f"{name}: expected {expected}, found {found}")
-    for name, item in load_upstream()["repositories"].items():
+    upstream = load_upstream()
+    for name, item in upstream.get("data", {}).items():
+        for file, digest in item["sha256"].items():
+            path = directory/"data"/name/file
+            if not path.is_file() or sha256(path) != digest:
+                problems.append(f"{name}: {file} missing or modified")
+    for name, item in upstream["repositories"].items():
         target = directory/name
         if not target.is_dir():
             problems.append(name+": checkout missing")
