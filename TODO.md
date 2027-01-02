@@ -55,7 +55,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 | --- | --- | --- | --- |
 | P0 | ET instrument finite-arm response and triangular null stream | [#24](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/24) | Numerical fixture: [notebook](notebooks/et/finite_arm_response.ipynb) |
 | P0 | ET constituent noise and complex environmental correlations | [#26](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/26) | Numerical fixture: [notebook](notebooks/et/correlated_noise.ipynb) |
-| P1 | ET astrophysical source injections into the detector network | [#25](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/25) | Planned |
+| P1 | ET astrophysical source injections into the detector network | [#25](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/25) | Numerical fixture: [notebook](notebooks/et/network_injections.ipynb) |
 | P0 | ET stochastic backgrounds and correlated observation mixtures | [#23](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/23) | Planned |
 | P0 | Public ET ML/DL SGWB separation and transfer robustness | [#22](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/22) | Planned |
 
