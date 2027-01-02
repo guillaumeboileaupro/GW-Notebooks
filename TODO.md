@@ -69,7 +69,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
-| P1 | CATpyLISA catalog recovery and evaluation | [#28](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/28) | Planned |
+| P1 | CATpyLISA catalog recovery and evaluation | [#28](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/28) | Numerical fixture: [notebook](notebooks/catalogue/catalogue_recovery.ipynb) |
 
 ## Desktop
 

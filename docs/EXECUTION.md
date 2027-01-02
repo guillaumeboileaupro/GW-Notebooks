@@ -4,6 +4,8 @@ Linux, CPython 3.12, Git, a Rust toolchain, CMake 3.20 and a C++20 compiler are 
 
 GW-Desktop needs Node.js 22.6 or later. It installs no package.
 
+CATpyLISA 0.2.0 needs Python 3.11 and NumPy 1. It is built in a virtual environment of its own, inside its checkout, and notebooks call it as a separate program. This needs `python3.11` on the path and the development files of GSL and FFTW (`libgsl-dev` and `libfftw3-dev` on Debian or Ubuntu).
+
 ## Install
 
 These are the only steps that use the network:
