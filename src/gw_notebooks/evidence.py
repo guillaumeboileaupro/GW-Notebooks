@@ -9,12 +9,20 @@ import json
 from math import isfinite
 import os
 from pathlib import Path
+import re
 
 METRICS_SCHEMA = "gw-notebooks/metrics/1"
 RUN_SCHEMA = "gw-notebooks/run/1"
 LEVELS = ("planned", "numerical fixture", "physically qualified", "publication reproduction")
 MANIFEST = "manifest.json"
 REQUIRED = {"executed.ipynb", "metrics.json"}
+# Text that must not be published.
+PRIVATE = {
+    "personal directory": re.compile(r"/(?:home|Users)/(?!runner/)[A-Za-z0-9._-]+"),
+    "e-mail address": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"),
+    "access token or key": re.compile(
+        r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY"),
+}
 
 
 def output_directory():

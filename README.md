@@ -8,6 +8,7 @@ Reproducible scientific notebooks for the Gravitational Waves ecosystem: LISA, E
 
 This is the public scientific demonstration and reproducibility layer, not a new physics library or a replacement for the independent Rust, C++ and Python interfaces. Each notebook should explain a scientific question in depth and run the actual packages at pinned versions, from inputs to interpretable, quantitatively verified results.
 
+- [Notebooks](notebooks): GitHub shows them with their figures and outputs
 - [Installation and execution](docs/EXECUTION.md)
 - [Notebook catalogue and open work](TODO.md)
 - [Architecture and data boundaries](ARCHITECTURE.md)

@@ -14,12 +14,14 @@ CI runs this command and refuses a notebook that breaks one of these rules:
 | Sections, in this order | Objective and scope; Theory and conventions; Environment; Input data; Acceptance; Interpretation and limitations; Reproduction. Other sections can be added between them |
 | Theory | At least one displayed equation and one linked source, before the first code cell |
 | Code | Verifies the pinned environment, writes `metrics.json` and exports a figure |
-| Source file | Contains no stored output |
+| Stored outputs | The notebook contains the outputs of a complete run of its present text and code, with a figure, without an error or private text |
 | Run | Valid manifest, same notebook version and cells, every cell executed once and in order, same evidence level |
 | Catalogue | The status in [TODO.md](../TODO.md) equals the level of the notebook. An issue without a notebook is *Planned* |
 | Level above numerical fixture | A review record exists for exactly this version of the notebook |
 
 The review record is `reviews/<notebook name>.json` with `evidence_level`, `reviewer`, `date`, `sources`, `justification` and `notebook_sha256`. Any change to the notebook makes it invalid. The program checks that the record exists and matches; it cannot judge the science.
+
+Outputs are stored with `python -m gw_notebooks.publish`, see [Store the outputs](EXECUTION.md#store-the-outputs). CI also executes every notebook again. It does not compare the new outputs with the stored ones, because run times and rounding differ between machines.
 
 These rules do not show that an equation is correct, that a source supports a statement, that a tolerance is justified or that a figure is readable. The reviewer must check these points. [check_sensitivity.ipynb](../notebooks/core/check_sensitivity.ipynb) is the worked example to copy from.
 

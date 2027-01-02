@@ -11,6 +11,11 @@ from gw_notebooks import environment, evidence, standard
 EXAMPLE = environment.ROOT/"notebooks/core/check_sensitivity.ipynb"
 
 
+def stamp(document):
+    """Declare the stored outputs to belong to the present text and code."""
+    document["metadata"]["gw_notebooks"]["outputs"]["cells_sha256"] = standard.cells_digest(document)
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -53,18 +58,39 @@ class StandardTest(Fixture):
     def test_structure_rules(self):
         document = copy.deepcopy(self.document)
         code = next(c for c in document["cells"] if c["cell_type"] == "code")
-        code["execution_count"] = 1
-        self.assertIn("stored outputs", self.problems(document))
-        document = copy.deepcopy(self.document)
         document["cells"].insert(1, code)
         self.assertIn("code runs before", self.problems(document))
         del document["metadata"]["gw_notebooks"]
         self.assertIn("missing gw_notebooks metadata", self.problems(document))
 
+    def test_stored_outputs(self):
+        def code(document):
+            return [c for c in document["cells"] if c["cell_type"] == "code"]
+
+        def error(document):
+            code(document)[0]["outputs"].append(
+                {"output_type": "error", "ename": "E", "evalue": "", "traceback": []})
+
+        def private(document):
+            code(document)[0]["outputs"].append(
+                {"output_type": "stream", "name": "stdout", "text": ["/home/" "someone/file"]})
+
+        for change, message in (
+                (lambda d: d["metadata"]["gw_notebooks"].pop("outputs"), "stored outputs missing"),
+                (lambda d: code(d)[0].update(source="pass"), "changed after they were made"),
+                (lambda d: code(d)[0].update(execution_count=7), "not executed once and in order"),
+                (lambda d: [c.update(outputs=[]) for c in code(d)], "shows no figure"),
+                (error, "a cell failed"), (private, "private text (personal directory)")):
+            with self.subTest(message):
+                document = copy.deepcopy(self.document)
+                change(document)
+                self.assertIn(message, self.problems(document))
+
     def test_higher_levels_need_a_review_of_this_version(self):
         for level in standard.REVIEWED:
             document = self.replaced("Evidence level: numerical fixture", "Evidence level: "+level)
             document["metadata"]["gw_notebooks"]["evidence_level"] = level
+            stamp(document)
             review = self.root/"example.json"
             review.unlink(missing_ok=True)
             self.assertIn("requires the review record", self.problems(document))
@@ -101,7 +127,7 @@ class RunTest(Fixture):
         self.executed = copy.deepcopy(self.document)
         code = [c for c in self.executed["cells"] if c["cell_type"] == "code"]
         for number, cell in enumerate(code, 1):
-            cell["execution_count"] = number
+            cell.update(execution_count=number, outputs=[])
         code[-1]["outputs"] = [{"output_type": "display_data",
                                 "data": {"image/png": ""}, "metadata": {}}]
 
