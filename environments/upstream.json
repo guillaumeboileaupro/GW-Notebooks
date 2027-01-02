@@ -172,6 +172,22 @@
       "products": [],
       "distributions": ["et-ml-dl"]
     },
+    "CATpyLISA": {
+      "commit": "5a6fa744bba213e010d08242c28bb232ea868726",
+      "build": [
+        ["python3.11", "-m", "venv", ".venv"],
+        [".venv/bin/python", "-m", "pip", "install", "--require-hashes", "-r", "requirements/lock-py311.txt"],
+        [".venv/bin/python", "-m", "pip", "install", "--require-hashes", "-r", "requirements/build-tools.txt"],
+        [".venv/bin/python", "-m", "pip", "install", "--no-deps", "--no-build-isolation", "--require-hashes", "-r", "requirements/build-from-source.txt"],
+        [".venv/bin/python", "-m", "pip", "install", "--no-deps", "."]
+      ],
+      "products": [".venv/lib/python3.11/site-packages/catpylisa/gb/gbeval.py",
+                   ".venv/lib/python3.11/site-packages/catpylisa/gb/Fusion.py",
+                   ".venv/lib/python3.11/site-packages/catpylisa/mbhb/mbhbCatalogFusion.py",
+                   ".venv/lib/python3.11/site-packages/catpylisa/synthetic.py",
+                   ".venv/lib/python3.11/site-packages/fastGB.cpython-311-x86_64-linux-gnu.so"],
+      "distributions": []
+    },
     "GW-Desktop": {
       "commit": "05a4009ae4a241d949372bd115664a2eb690ecd1",
       "build": [

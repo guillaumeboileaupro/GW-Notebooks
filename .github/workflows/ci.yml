@@ -12,14 +12,19 @@ permissions:
 jobs:
   cpu-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: "3.12"
+          # CATpyLISA 0.2.0 needs Python 3.11. The last version is the default one.
+          python-version: |
+            3.11
+            3.12
+      - name: Install the libraries used by CATpyLISA
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgsl-dev libfftw3-dev
       - name: Install the locked environment and build the pinned packages
         run: |
           python -m venv .venv
@@ -39,6 +44,10 @@ jobs:
           done
       - name: Check the notebooks and their runs against the standard
         run: .venv/bin/python -m gw_notebooks.standard --runs artifacts
+      - name: Collect the validated runs, figures and metrics
+        run: |
+          .venv/bin/python -m gw_notebooks.results artifacts results
+          (cd results && sha256sum --check --quiet SHA256SUMS)
       - name: Keep the executed notebooks, figures and manifests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -46,3 +55,8 @@ jobs:
           name: notebook-runs
           path: artifacts/
           retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: results
+          path: results/
+          retention-days: 90
