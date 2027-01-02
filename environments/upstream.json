@@ -117,6 +117,36 @@
       ],
       "products": [],
       "distributions": ["lisa-cosmology"]
+    },
+    "ET-Instrument": {
+      "commit": "99c44d773a85d45c639cd9409576b80ea5fbe3a1",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."],
+        ["cp", "{root}/environments/locks/ET-Instrument.lock", "native/python/Cargo.lock"],
+        ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "native/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "et-instrument-rust-native"]
+      ],
+      "products": [],
+      "distributions": ["et-instrument", "et-instrument-rust-native"]
+    },
+    "ET-Source": {
+      "commit": "0070b9e52b04dbc334e7911957f0ac22c46425fa",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["et-source"]
+    },
+    "ET-Cosmology": {
+      "commit": "2edfdb6ad2b938f1ccf51e19547f217af0230110",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."],
+        ["cp", "{root}/environments/locks/ET-Cosmology.lock", "native/python/Cargo.lock"],
+        ["{python}", "-m", "maturin", "build", "--release", "--locked", "--manifest-path", "native/python/Cargo.toml", "--interpreter", "{python}", "--out", "wheels"],
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--find-links", "wheels", "--force-reinstall", "et-cosmology-native"]
+      ],
+      "products": [],
+      "distributions": ["et-cosmology", "et-cosmology-native"]
     }
   },
   "data": {
