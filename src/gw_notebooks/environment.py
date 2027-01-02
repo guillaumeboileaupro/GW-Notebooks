@@ -71,13 +71,15 @@ def build(directory=None):
         _git(target, "fetch", "-q", "--depth", "1", "origin", item["commit"])
         _git(target, "checkout", "-q", "--detach", item["commit"])
         for command in item["build"]:
-            command = [word.replace("{python}", sys.executable) for word in command]
+            command = [word.replace("{python}", sys.executable).replace("{root}", str(ROOT))
+                       for word in command]
             print("+", name+":", *command, flush=True)
             subprocess.run(command, cwd=target, check=True)
         record["repositories"][name] = {
             "commit": item["commit"],
             "products_sha256": {p: sha256(target/p) for p in item["products"]}}
-    record["packages"] = {name: version(name) for name in ("gw-constants", "gw-core", "gw-rust-native")}
+    record["packages"] = {name: version(name) for item in upstream["repositories"].values()
+                          for name in item["distributions"]}
     (directory/"build.json").write_text(json.dumps(record, indent=2, sort_keys=True)+"\n")
     return record
 
