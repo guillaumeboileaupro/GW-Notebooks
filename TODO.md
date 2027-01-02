@@ -63,7 +63,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
-| P1 | Framework-neutral learning evaluation and uncertainty calibration | [#31](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/31) | Planned |
+| P1 | Framework-neutral learning evaluation and uncertainty calibration | [#31](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/31) | Numerical fixture: [notebook](notebooks/ml/learning_evaluation.ipynb) |
 
 ## Catalogue
 

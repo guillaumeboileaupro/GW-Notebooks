@@ -147,6 +147,30 @@
       ],
       "products": [],
       "distributions": ["et-cosmology", "et-cosmology-native"]
+    },
+    "GW-ML-DL": {
+      "commit": "f492506f157aa0c646c7ea4251272ff0c6df3167",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["gw-ml-dl"]
+    },
+    "LISA-ML-DL": {
+      "commit": "33ddf7b5ec607441632fe550a7e120c7e55bc41c",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["lisa-ml-dl"]
+    },
+    "ET-ML-DL": {
+      "commit": "cf850a3c251886cf898d0522e9550625667b81f1",
+      "build": [
+        ["{python}", "-m", "pip", "install", "--no-deps", "--no-index", "--no-build-isolation", "."]
+      ],
+      "products": [],
+      "distributions": ["et-ml-dl"]
     }
   },
   "data": {
