@@ -101,6 +101,16 @@ class RunnerTest(TemporaryDirectory):
         self.assertEqual(self.call(GOOD.replace("VALUE", "0")).returncode, 2)
         self.assertEqual(evidence.digests(self.root/"run"), before)
 
+    def test_stored_outputs_are_not_reused(self):
+        path = self.notebook("raise ValueError", "print(1)")
+        document = nbformat.read(path, as_version=4)
+        stale = nbformat.v4.new_output("stream", name="stdout", text="stale")
+        document.cells[1].update(execution_count=2, outputs=[stale])
+        nbformat.write(document, path)
+        command = [sys.executable, "-m", "gw_notebooks.run", str(path), str(self.root/"run")]
+        self.assertEqual(subprocess.run(command, capture_output=True).returncode, 1)
+        self.assertNotIn("stale", (self.root/"run/executed.ipynb").read_text())
+
     def test_failed_check_fails_the_run(self):
         self.assertEqual(self.call(GOOD.replace("VALUE", "2")).returncode, 1)
         self.assertEqual(self.manifest()["status"], "failed")

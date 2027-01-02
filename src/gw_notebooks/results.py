@@ -11,7 +11,6 @@ import argparse
 import csv
 import json
 from pathlib import Path
-import re
 import shutil
 import tempfile
 
@@ -20,12 +19,6 @@ from . import environment, evidence, standard
 SCHEMA = "gw-notebooks/results/1"
 FILE_LIMIT, RUN_LIMIT = 10*1024*1024, 50*1024*1024  # bytes
 TEXT = {".ipynb", ".json", ".csv", ".svg", ".md", ".txt"}
-PRIVATE = {
-    "personal directory": re.compile(r"/(?:home|Users)/(?!runner/)[A-Za-z0-9._-]+"),
-    "e-mail address": re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"),
-    "access token or key": re.compile(
-        r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY"),
-}
 COLUMNS = ("notebook", "issue", "evidence_level", "check", "value", "limit", "passed")
 
 
@@ -41,7 +34,7 @@ def content_problems(run):
             found.append(f"{name}: larger than {FILE_LIMIT} bytes")
         elif path.suffix in TEXT:
             text = path.read_text(encoding="utf-8")
-            found += [f"{name}: private text ({kind})" for kind, pattern in PRIVATE.items()
+            found += [f"{name}: private text ({kind})" for kind, pattern in evidence.PRIVATE.items()
                       if pattern.search(text)]
     if total > RUN_LIMIT:
         found.append(f"the run is larger than {RUN_LIMIT} bytes")

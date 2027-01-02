@@ -84,6 +84,10 @@ def execute(notebook, directory, profile_name, seed):
     notebook, directory = Path(notebook).resolve(), Path(directory).resolve()
     document = nbformat.read(notebook, as_version=4)
     nbformat.validate(document)
+    for cell in document.cells:  # Stored outputs must not survive in a failed run.
+        if cell.cell_type == "code":
+            cell.outputs, cell.execution_count = [], None
+    document.metadata.get("gw_notebooks", {}).pop("outputs", None)
     source = _source_state()
     directory.mkdir(parents=True)  # An existing directory is never modified.
     (directory/"figures").mkdir()

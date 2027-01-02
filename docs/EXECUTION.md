@@ -53,6 +53,19 @@ python -m gw_notebooks.evidence DIRECTORY
 
 This recomputes the digests and the outcome of each check from its value and limit. It detects damaged or incomplete runs. It does not authenticate the author, because anyone who changes a file can also rewrite the manifest.
 
+## Store the outputs
+
+GitHub shows the outputs and figures that a notebook contains. After a change to a notebook, or to a package that it uses, commit the change, run the notebook and store its outputs:
+
+```bash
+python -m gw_notebooks.run notebooks/core/check_sensitivity.ipynb RUNS/check_sensitivity
+python -m gw_notebooks.publish RUNS
+```
+
+`RUNS` holds one run directory for each notebook name. The `notebook-runs` artifact of a CI run on `main` has the same form and can be used as long as the notebooks have not changed since. If any run is refused, no notebook is modified.
+
+The command records the commit, seed and profile of the run in the notebook metadata. It does not change text or code. Look at every figure before you commit, then run `python -m gw_notebooks.standard`. The runner ignores stored outputs.
+
 ## Collect the results
 
 ```bash

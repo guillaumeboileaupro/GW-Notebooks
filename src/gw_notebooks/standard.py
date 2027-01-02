@@ -7,6 +7,7 @@ Checks every notebook below notebooks/ and the status table in TODO.md. With
 --runs, DIRECTORY/<notebook name> must also hold a valid run of each notebook.
 """
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -34,8 +35,8 @@ def notebook_problems(path, reviews):
         found.append(f"unknown evidence level {level!r}")
     if type(issue) is not int:
         found.append("issue number missing")
-    if any(c.get("outputs") or c.get("execution_count") is not None for c in document["cells"]):
-        found.append("stored outputs: commit the notebook without them")
+    if level != "planned":
+        found += output_problems(document)
 
     text = "\n".join(source for kind, source in cells if kind == "markdown")
     code = "\n".join(source for kind, source in cells if kind == "code")
@@ -75,6 +76,40 @@ def notebook_problems(path, reviews):
     return found
 
 
+def cells_digest(document):
+    """SHA-256 of the text and code of a notebook, without its outputs."""
+    content = [[c["cell_type"], "".join(c["source"])] for c in document["cells"]]
+    return hashlib.sha256(json.dumps(content).encode("ascii")).hexdigest()
+
+
+def output_problems(document):
+    """Stored outputs must be complete and belong to the present text and code."""
+    record = document["metadata"]["gw_notebooks"].get("outputs")
+    if not isinstance(record, dict):
+        return ["stored outputs missing: run the notebook, then gw_notebooks.publish"]
+    found = []
+    if record.get("cells_sha256") != cells_digest(document):
+        found.append("stored outputs: the notebook changed after they were made")
+    found += ["stored outputs: "+item for item in _execution_problems(document)]
+    outputs = [o for c in document["cells"] for o in c.get("outputs", [])]
+    if any(o["output_type"] == "error" for o in outputs):
+        found.append("stored outputs: a cell failed")
+    text = json.dumps(outputs, ensure_ascii=False)
+    return found+[f"stored outputs: private text ({kind})"
+                  for kind, pattern in evidence.PRIVATE.items() if pattern.search(text)]
+
+
+def _execution_problems(document):
+    found = []
+    order = [c["execution_count"] for c in document["cells"] if c["cell_type"] == "code" and c["source"]]
+    if order != list(range(1, len(order)+1)):
+        found.append("cells were not executed once and in order")
+    outputs = [o for c in document["cells"] for o in c.get("outputs", [])]
+    if not any("image/png" in o.get("data", {}) for o in outputs):
+        found.append("the executed notebook shows no figure")
+    return found
+
+
 def _review_problems(path, level, review):
     """A level above numerical fixture needs a review of this exact notebook."""
     try:
@@ -105,13 +140,7 @@ def run_problems(path, run):
     content = [[(c["cell_type"], "".join(c["source"])) for c in d["cells"]] for d in (source, executed)]
     if content[0] != content[1]:
         found.append("run: executed cells differ from the notebook")
-    order = [c["execution_count"] for c in executed["cells"] if c["cell_type"] == "code" and c["source"]]
-    if order != list(range(1, len(order)+1)):
-        found.append("run: cells were not executed once and in order")
-    outputs = [o for c in executed["cells"] for o in c.get("outputs", [])]
-    if not any("image/png" in o.get("data", {}) for o in outputs):
-        found.append("run: the executed notebook shows no figure")
-    return found
+    return found+["run: "+item for item in _execution_problems(executed)]
 
 
 def status_problems(todo, notebooks):
