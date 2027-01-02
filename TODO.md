@@ -27,7 +27,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
 | P0 | EMRI waveform and population validation | [#8](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/8) | Numerical fixture: [notebook](notebooks/emri/population_and_validity.ipynb) |
-| P0 | Unresolved EMRI SGWB: populations, realization and residuals | [#10](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/10) | Planned |
+| P0 | Unresolved EMRI SGWB: populations, realization and residuals | [#10](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/10) | Numerical fixture: [notebook](notebooks/emri/unresolved_background.ipynb) |
 | P0 | EMRI foreground recovery and separation in LISA | [#13](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/13) | Planned |
 
 ## DWD
