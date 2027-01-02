@@ -75,7 +75,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
-| P2 | Notebook results in the local GW workbench | [#27](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/27) | Planned |
+| P2 | Notebook results in the local GW workbench | [#27](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/27) | Numerical fixture: [notebook](notebooks/integration/desktop_exchange.ipynb) |
 
 ## Integration
 

@@ -2,6 +2,8 @@
 
 Linux, CPython 3.12, Git, a Rust toolchain, CMake 3.20 and a C++20 compiler are required.
 
+GW-Desktop needs Node.js 22.6 or later. It installs no package.
+
 ## Install
 
 These are the only steps that use the network:

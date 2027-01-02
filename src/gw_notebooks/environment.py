@@ -24,7 +24,8 @@ LOCK = ROOT/"environments/requirements.lock"
 UPSTREAM = ROOT/"environments/upstream.json"
 SCHEMA = "gw-notebooks/build/1"
 TOOLS = {"rustc": ["rustc", "--version"], "cargo": ["cargo", "--version"],
-         "cmake": ["cmake", "--version"], "c++": ["c++", "--version"]}
+         "cmake": ["cmake", "--version"], "c++": ["c++", "--version"],
+         "node": ["node", "--version"]}
 
 
 def sha256(path):
