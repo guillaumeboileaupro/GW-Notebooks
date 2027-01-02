@@ -44,7 +44,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 | P0 | Directional secondary noise and six-link observations | [#15](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/15) | Numerical fixture: [notebook](notebooks/lisa/directional_secondary_noise.ipynb) |
 | P0 | Moving-arm TDI-1/TDI-2 and laser noise suppression | [#14](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/14) | Numerical fixture: [notebook](notebooks/lisa/moving_arm_tdi.ipynb) |
 | P0 | Directional and broadband response over the LISA orbit | [#19](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/19) | Planned |
-| P1 | Astrophysical injections into LISA channels | [#18](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/18) | Planned |
+| P1 | Astrophysical injections into LISA channels | [#18](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/18) | Numerical fixture: [notebook](notebooks/lisa/binary_injections.ipynb) |
 | P0 | Cosmological SGWB observations and mixed component covariance | [#20](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/20) | Planned |
 | P0 | Public ML/DL noise and background separation benchmark | [#21](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/21) | Planned |
 | P1 | Masked spectra and missing-data robustness | [#17](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/17) | Planned |
