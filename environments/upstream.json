@@ -171,6 +171,14 @@
       ],
       "products": [],
       "distributions": ["et-ml-dl"]
+    },
+    "GW-Desktop": {
+      "commit": "05a4009ae4a241d949372bd115664a2eb690ecd1",
+      "build": [
+        ["node", "--experimental-strip-types", "--test", "tests/runManifest.test.ts", "tests/spectralView.test.ts"]
+      ],
+      "products": [],
+      "distributions": []
     }
   },
   "data": {
