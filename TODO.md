@@ -81,7 +81,7 @@ This is an implementation backlog, not a statement of completed results. Each it
 
 | Priority | Notebook or deliverable | Issue | Status |
 | --- | --- | --- | --- |
-| P1 | LISA and ET end-to-end scientific observation comparison | [#30](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/30) | Planned |
+| P1 | LISA and ET end-to-end scientific observation comparison | [#30](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/30) | Numerical fixture: [notebook](notebooks/integration/lisa_et_comparison.ipynb) |
 | P1 | Public results catalogue and figure export | [#29](https://github.com/guillaumeboileaupro/GW-Notebooks/issues/29) | Planned |
 
 ## Upstream issues
